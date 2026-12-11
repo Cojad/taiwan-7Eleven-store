@@ -6,6 +6,7 @@
 
 - 採用 Github Action 每日自動更新
 - 參考文章：[iThome - 使用爬蟲取得 7-11 門市清單](https://ithelp.ithome.com.tw/articles/10193779)
+- 參考來源：[owenworktest/taiwan-7Eleven-store](https://github.com/owenworktest/taiwan-7Eleven-store) 提供另外三大超商的來源及相關程式碼
 
 ## 資料集
 
