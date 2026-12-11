@@ -1,7 +1,12 @@
+import os
+
 import httpx
 from bs4 import BeautifulSoup
 
-from store_io import update_readme, write_outputs
+from store_io import SCRIPT_DIR, update_readme, write_outputs
+
+# 設 DEBUG_HTML=1 時將各縣市原始回應存為 {縣市}.html 供除錯（已 gitignore）
+DEBUG_HTML = os.environ.get("DEBUG_HTML") == "1"
 
 
 def main():
@@ -17,6 +22,12 @@ def main():
         for city in cities:
             print(f"處理城市: {city}")
             res = client.post("/retail_inquiry_ajax.aspx", data={"strTargetField": "COUNTY", "strKeyWords": city})
+
+            if DEBUG_HTML:
+                filename = city.replace("/", "_")
+                with open(os.path.join(SCRIPT_DIR, f"{filename}.html"), "w", encoding="utf-8") as f:
+                    f.write(res.text)
+                print(f"  已儲存 {filename}.html")
 
             # 只選擇 store_table 中的 tr，排除表頭和其他 tr
             table = BeautifulSoup(res.text, "html.parser").select_one("table.font16")

@@ -3,6 +3,8 @@ import os
 import re
 from datetime import datetime, timedelta, timezone
 
+import yaml
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # 全形英數標點（U+FF01–U+FF5E）與全形空格（U+3000）轉半形。
@@ -18,11 +20,16 @@ def normalize(text: str) -> str:
 
 
 def write_outputs(stores: dict, basename: str) -> None:
-    """正規化後輸出 {basename}.json（單行壓縮）與 {basename}-pretty.json（縮排）。"""
+    """正規化後輸出 {basename}.yaml、{basename}.json（單行壓縮）與 {basename}-pretty.json（縮排）。"""
     stores = {
         store_id: {"store": normalize(info["store"]), "address": normalize(info["address"])}
         for store_id, info in stores.items()
     }
+
+    # allow_unicode 確保中文不轉義，sort_keys=False 保持插入順序。
+    # stores.yaml（7-ELEVEN）為下游既有使用的快取檔，不可移除。
+    with open(os.path.join(SCRIPT_DIR, f"{basename}.yaml"), "w", encoding="utf-8") as f:
+        yaml.dump(stores, f, allow_unicode=True, sort_keys=False, default_flow_style=False)
 
     # ensure_ascii=False 確保中文不轉義，dict 保持插入順序 (Python 3.7+)
     with open(os.path.join(SCRIPT_DIR, f"{basename}.json"), "w", encoding="utf-8") as f:
@@ -30,7 +37,7 @@ def write_outputs(stores: dict, basename: str) -> None:
     with open(os.path.join(SCRIPT_DIR, f"{basename}-pretty.json"), "w", encoding="utf-8") as f:
         json.dump(stores, f, ensure_ascii=False, indent=2)
 
-    print(f"完成。已將 {len(stores)} 筆資料寫入 {basename}.json / {basename}-pretty.json")
+    print(f"完成。已將 {len(stores)} 筆資料寫入 {basename}.yaml / {basename}.json / {basename}-pretty.json")
 
 
 def update_readme(brand: str, count: int) -> None:

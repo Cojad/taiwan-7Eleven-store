@@ -23,5 +23,8 @@ ENV/
 .DS_Store
 Thumbs.db
 
+# 7-ELEVEN 除錯用原始回應（DEBUG_HTML=1 時產生）
+*.html
+
 # Logs
 *.log

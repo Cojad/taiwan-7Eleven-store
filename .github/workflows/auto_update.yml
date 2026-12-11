@@ -55,7 +55,7 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-          git add 'stores*.json' README.MD
+          git add 'stores*.json' 'stores*.yaml' README.MD
 
           if git diff --staged --quiet; then
             echo "門市資料沒有變動，跳過提交。"
