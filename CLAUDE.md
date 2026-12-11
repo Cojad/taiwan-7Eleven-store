@@ -11,7 +11,7 @@ Python 網頁爬蟲，從各超商官方網站抓取全台門市資料並輸出�
 
 | 超商 | 爬蟲 | 輸出前綴 | 店號格式 | 資料量 |
 | --- | --- | --- | --- | --- |
-| 7-ELEVEN | `711.py` | `stores` | 6 碼 | ~7,370 |
+| 7-ELEVEN | `711.py` | `stores-711`（另寫 `stores`） | 6 碼 | ~7,370 |
 | 全家 | `familymart.py` | `stores-familymart` | 6 碼 | ~4,550 |
 | 萊爾富 | `hilife.py` | `stores-hilife` | 4 碼 | ~1,860 |
 | OK超商 | `okmart.py` | `stores-okmart` | 4 碼 | ~370 |
@@ -36,7 +36,8 @@ DEBUG_HTML=1 python 711.py        # 另存各縣市原始回應 {縣市}.html �
 `store_io.py` 為四支爬蟲共用：
 
 - `normalize(text)` — 全形英數標點與全形空格轉半形（刻意不用 NFKC，避免動到中文字）
-- `write_outputs(stores, basename)` — 正規化後輸出 `{basename}.yaml`、`{basename}.json`（單行）、`{basename}-pretty.json`（縮排）
+- `write_outputs(stores, basename, aliases=())` — 正規化後輸出 `{basename}.yaml`、`{basename}.json`（單行）、`{basename}-pretty.json`（縮排）；
+  `aliases` 為歷史相容檔名，會再寫出內容相同的一組檔案（目前僅 7-ELEVEN 用 `aliases=("stores",)`）
 - `update_readme(brand, count)` — 以 regex 更新 README.MD「資料集」表格中該品牌那一列的筆數與日期
 
 每支爬蟲只負責抓取，最後呼叫 `write_outputs` 與 `update_readme`。新增超商時照同樣模式加一支檔案，
@@ -77,7 +78,8 @@ README 表格列格式需維持 `| 品牌 | 前綴 | 筆數 | 日期 |...`，否
   address: 台北市中正區許昌街17號1樓
 ```
 
-- **`stores.yaml`（7-ELEVEN）是下游既有使用的快取檔，不可移除或改名**；7-ELEVEN 因此沿用無品牌後綴的 `stores.*`
+- 統一命名為 `stores-{品牌}.*`；7-ELEVEN 另輸出內容相同的 `stores.*`（歷史檔名）。
+  **`stores.yaml` / `stores.json` 是下游既有使用的快取檔，不可移除或改名**，新程式碼應改讀 `stores-711.*`
 - 店號只在同品牌內唯一，**跨品牌會重複**（萊爾富與 OK 同為 4 碼，已有實際重複），
   下游合併多家時必須加品牌前綴
 

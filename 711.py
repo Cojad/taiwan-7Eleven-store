@@ -46,7 +46,8 @@ def main():
             })
             print(f"  完成，已處理 {len([r for r in table.select('tr') if r.get('style')])} 筆店鋪")
 
-    write_outputs(all_stores, "stores")
+    # stores-711.* 為與其他品牌一致的命名；stores.* 為歷史名稱，下游既有使用，不可移除
+    write_outputs(all_stores, "stores-711", aliases=("stores",))
     update_readme("7-ELEVEN", len(all_stores))
 
 if __name__ == "__main__":

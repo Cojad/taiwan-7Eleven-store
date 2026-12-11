@@ -11,12 +11,12 @@
 
 | 超商 | 檔名前綴 | 筆數 | 更新日期 | 爬蟲 | 資料來源 |
 | --- | --- | --- | --- | --- | --- |
-| 7-ELEVEN | `stores` | 7368 | 2026/12/11 | `711.py` | ibon 門市查詢 |
+| 7-ELEVEN | `stores-711` | 7368 | 2026/12/11 | `711.py` | ibon 門市查詢 |
 | 全家 | `stores-familymart` | 4548 | 2026/12/11 | `familymart.py` | 全家店鋪地圖 api.map.com.tw |
 | 萊爾富 | `stores-hilife` | 1860 | 2026/12/11 | `hilife.py` | 萊爾富官網 webapi |
 | OK超商 | `stores-okmart` | 372 | 2026/12/11 | `okmart.py` | OK超商官網門市查詢（含 OK mini） |
 
-> 7-ELEVEN 的檔名沿用舊版的 `stores.*`（沒有品牌後綴），以維持既有下游相容。
+> 7-ELEVEN 另會輸出內容完全相同的 `stores.*`（無品牌後綴的歷史檔名），供既有下游繼續使用；新串接請使用 `stores-711.*`。
 
 ## Project Structure
 ```
@@ -26,7 +26,8 @@
 ├─ hilife.py                       # 萊爾富爬蟲
 ├─ okmart.py                       # OK超商爬蟲
 ├─ store_io.py                     # 共用：全形轉半形、輸出檔案、更新 README
-├─ stores.yaml / .json / -pretty.json              # 7-ELEVEN 門市資料
+├─ stores.yaml / .json / -pretty.json              # 7-ELEVEN 門市資料（歷史名稱相容性保留）
+├─ stores-711.yaml / .json / -pretty.json          # 7-ELEVEN 門市資料
 ├─ stores-familymart.yaml / .json / -pretty.json   # 全家門市資料
 ├─ stores-hilife.yaml / .json / -pretty.json       # 萊爾富門市資料
 ├─ stores-okmart.yaml / .json / -pretty.json       # OK超商門市資料
@@ -73,7 +74,7 @@ python okmart.py       # OK超商
 
 | 指令 | 產出檔案 | 請求數 |
 | --- | --- | --- |
-| `python 711.py` | `stores.yaml` / `.json` / `-pretty.json` | 24 |
+| `python 711.py` | `stores-711.yaml` / `.json` / `-pretty.json`（另寫一份相同內容的 `stores.*`） | 24 |
 | `python familymart.py` | `stores-familymart.yaml` / `.json` / `-pretty.json` | 2 |
 | `python hilife.py` | `stores-hilife.yaml` / `.json` / `-pretty.json` | 2 |
 | `python okmart.py` | `stores-okmart.yaml` / `.json` / `-pretty.json` | 2 |
@@ -110,7 +111,7 @@ print(stores["020909"])
 import json
 
 BRANDS = {
-    "711": "stores.json",
+    "711": "stores-711.json",
     "familymart": "stores-familymart.json",
     "hilife": "stores-hilife.json",
     "okmart": "stores-okmart.json",
