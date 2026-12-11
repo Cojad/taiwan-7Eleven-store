@@ -130,7 +130,7 @@ for brand, path in BRANDS.items():
 直接抓 repo 內每日更新的檔案即可：
 
 ```bash
-curl -O https://raw.githubusercontent.com/Cojad/taiwan-7Eleven-store/master/stores-familymart.json
+curl -O https://raw.githubusercontent.com/Cojad/Taiwan-Convenience-Stores-List/master/stores-familymart.json
 ```
 
 ## Notes
